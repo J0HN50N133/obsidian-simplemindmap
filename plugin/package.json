@@ -1,6 +1,6 @@
 {
   "name": "obsidian-simple-mind-map",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "private": true,
   "scripts": {
     "build": "cross-env NODE_ENV=production webpack --mode production",
@@ -18,6 +18,7 @@
     "babel-plugin-component": "^1.1.1",
     "buffer": "^6.0.3",
     "builtin-modules": "3.3.0",
+    "cross-env": "^10.1.0",
     "css-loader": "^7.1.2",
     "css-minimizer-webpack-plugin": "^7.0.2",
     "file-loader": "^6.2.0",
@@ -48,6 +49,7 @@
     "simple-mind-map": "^0.14.0-fix.1",
     "simple-mind-map-plugin-themes": "^1.0.0",
     "v-viewer": "^1.6.4",
+    "viewerjs": "^1.11.7",
     "vue": "^2.6.14",
     "vue-i18n": "^8.27.2",
     "vue-template-compiler": "^2.6.14",
