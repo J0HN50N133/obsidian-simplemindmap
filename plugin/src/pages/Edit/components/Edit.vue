@@ -798,18 +798,12 @@ export default {
           let svgData = ''
           if (getSvg) {
             const hasImg = checkMindTreeHasImg(data.root)
-            // Try to export using the mindMap.export method first
             svgData = await this.mindMap.export(
               hasImg ? 'png' : 'svg',
               false,
               '',
               compressImageIsTransparent
-            );
-
-            // Fallback: if export method doesn't return data, get from DOM
-            if (!svgData) {
-              svgData = await this._getSvgDataFromDom();
-            }
+            )
           }
           await this.$root.$obsidianAPI.saveMindMapData(
             JSON.stringify(data),
@@ -1120,22 +1114,6 @@ export default {
     },
     canvasActivateTopNode() {
       this.mindMap.keyboardNavigation.onUpKeyUp()
-    },
-
-    // Helper function to convert SVG string to data URI
-    svgStringToDataURI(svgString) {
-      return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgString)));
-    },
-
-    // Fallback method to get SVG data from DOM
-    async _getSvgDataFromDom() {
-      if (!this.mindMap) return '';
-      const svgElement = this.$refs.mindMapContainer.querySelector('svg');
-      if (svgElement) {
-        const svgString = new XMLSerializer().serializeToString(svgElement);
-        return this.svgStringToDataURI(svgString);
-      }
-      return '';
     }
   }
 }
